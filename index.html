@@ -121,6 +121,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
 .tk .ck{width:20px;height:20px;margin:2px 0 0;flex:none;border:2px solid var(--line);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:900;line-height:1}
 .tk.d .ck{background:var(--gold);border-color:var(--gold);color:var(--bg)}.tk.d .ck::after{content:'\2713'}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:0 0 30px;font-size:13px;color:var(--muted)}
+.foot button{font-size:13px;color:var(--muted);text-decoration:underline;padding:4px}
+.foot button:hover{color:var(--gold2)}
+body.owner .tk{cursor:pointer}body.owner .tk:hover .ck{border-color:var(--gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tk.d span{color:var(--muted);text-decoration:line-through}
 @media (max-width:720px){.mb{padding-left:0}.panel .frame{padding:18px 16px}}
@@ -214,6 +218,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <article class="frame doc" id="doc" aria-live="polite"></article>
 </div>
 </div>
+<footer class="foot wrap"><button type="button" id="devBtn">Developer sign in</button><span id="devMsg" role="status"></span></footer>
 
 <script>
 var IC={music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',doc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',sw:'<path d="M14 4l6 6-9 9-6-6zM4 20l4-4M3 21l2-2M15 9l-4 4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',book:'<path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',wing:'<path d="M3 17c4 0 7-3 9-8 2 5 5 8 9 8M5 20c3 0 5-2 7-5 2 3 4 5 7 5M12 4v5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',scroll:'<path d="M6 3h11a2 2 0 012 2v14a2 2 0 01-2 2H6M6 3a2 2 0 00-2 2v2h4V5a2 2 0 00-2-2zM6 21a2 2 0 002-2v-2h10M10 9h6M10 13h6"/>',crown:'<path d="M3 18h18M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z"/>',chev:'<path d="M9 6l6 6-6 6"/>',open:'<path d="M4 5h7M4 5v14h14v-7M14 4h6v6M20 4l-9 9"/>'};
@@ -330,9 +335,9 @@ C('R1','TBA (To be added)','scroll','Beta',"Not planned yet. The categories for 
 var DEC=[['Demo date and hours per week','e.g. June 2027, 15 h/week'],['Classes playable in the Demo','Knight, Guardian, Archer, Herald'],['How much of the Corinthia map is in the Demo','Sacred Mill + city; the rest in Alpha'],['Weapons below their requirement','Equippable with penalties'],['Tribe names','Real tribe names (as in the design doc)'],["Eldoria's elves, dryads and fairy spring",'Reframe as forest spirits'],['Main story frame','Restore the twelve gates (Rev 21:12)'],['Death penalty','Return to Sanctuary, lose part of unspent gold'],['Currency name','e.g. Talents (biblical coin)']];
 var BUD=[['','Demo','Full game'],['Tribes','12','12'],['Classes','4','7'],['Super classes','0','21'],['Transcendent forms','0','4'],['Regions','Sacred Mill + city','4 + city, castle'],['NPCs with memory','~6','~15'],['Allies','1','3'],['Enemy families','1 (rats)','8–10 + bosses'],['Items','~15','~40'],['Main missions','2','8'],['Side quests','2','6'],['Event types','3','8'],['Music tracks','3','8+']];
 
-/* PROGRESS: the developer marks a task done by adding its key here, e.g. DONE={D0a0:1,D0a1:1}.
-   Keys are the subcategory code plus the task number from 0 (D0a0 = first task of D0a). Visitors cannot change this. */
-var DONE={};
+/* PROGRESS: loaded live from the database (see the module script at the end). This is only the fallback
+   if the database cannot be reached. Keys: subcategory code + task number from 0 (D0a0 = first task of D0a). */
+var DONE={},OWNER=false;
 
 var KEY='sw-hub-v1',S={stage:'demo',open:{D1:1},sub:{D1b:1},done:{},dec:{}};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)S=Object.assign(S,saved)}catch(e){}
@@ -354,7 +359,7 @@ function showRoad(s){setNav(false);S.stage=s.id;
  var p=document.getElementById('panel');p.style.setProperty('--sc',s.c);
  p.innerHTML='<div class="phead"><h2>'+s.n+'</h2><p>'+s.h+'</p></div>'+s.ms.map(function(m){var pc=pct(m.subs),o=S.open[m.k],n=tasks(m.subs).length;
   return '<div class="ms'+(o?' open':'')+'"><button type="button" class="mh" data-m="'+m.k+'" aria-expanded="'+!!o+'"><span class="mi">'+svg(m.i)+'</span><span class="mt"><b>'+m.k+' · '+m.n+'</b><small>'+m.subs.length+' subcategories · '+n+' tasks · '+pc+'% done</small><div class="bar"><i style="width:'+pc+'%"></i></div></span><span class="chev">'+svg('chev')+'</span></button><div class="mb">'+(m.d?'<p class="cdesc">'+m.d+'</p>':'')+(m.needs?'<span class="needs">Waits on: '+m.needs+'</span>':'')+
-  m.subs.map(function(u){var so=S.sub[u.k],up=pct([u]);return '<div class="sub'+(so?' open':'')+'"><button type="button" class="sh" data-u="'+u.k+'" aria-expanded="'+!!so+'"><b>'+u.n+'</b><span class="cnt">'+u.t.length+' tasks · '+up+'%</span><span class="chev">'+svg('chev')+'</span>'+(u.d?'<span class="sd">'+u.d+'</span>':'')+'<div class="bar"><i style="width:'+up+'%"></i></div></button>'+linkBtns(u.l)+'<div class="sb">'+u.t.map(function(t,i){var k=u.k+i,d=DONE[k];return '<div class="tk'+(d?' d':'')+'"><i class="ck" aria-hidden="true"></i><span>'+t+'<span class="sr">'+(d?' (done)':' (to do)')+'</span></span></div>'}).join('')+'</div></div>'}).join('')+'</div></div>'}).join('');
+  m.subs.map(function(u){var so=S.sub[u.k],up=pct([u]);return '<div class="sub'+(so?' open':'')+'"><button type="button" class="sh" data-u="'+u.k+'" aria-expanded="'+!!so+'"><b>'+u.n+'</b><span class="cnt">'+u.t.length+' tasks · '+up+'%</span><span class="chev">'+svg('chev')+'</span>'+(u.d?'<span class="sd">'+u.d+'</span>':'')+'<div class="bar"><i style="width:'+up+'%"></i></div></button>'+linkBtns(u.l)+'<div class="sb">'+u.t.map(function(t,i){var k=u.k+i,d=DONE[k];return '<div class="tk'+(d?' d':'')+'" data-k="'+k+'"'+(OWNER?' role="button" tabindex="0" aria-pressed="'+(d?'true':'false')+'"':'')+'><i class="ck" aria-hidden="true"></i><span>'+t+'<span class="sr">'+(d?' (done)':' (to do)')+'</span></span></div>'}).join('')+'</div></div>'}).join('')+'</div></div>'}).join('');
  var all=tasks(subsOf(ST[0].ms)),d=all.filter(function(x){return DONE[x[0]]}).length,dp=all.length?Math.round(100*d/all.length):0,next=all.filter(function(x){return !DONE[x[0]]}).slice(0,3);
  document.getElementById('demoPct').textContent=dp+'%';document.getElementById('demoBar').style.width=dp+'%';document.getElementById('demoCount').textContent=d+' of '+all.length+' demo tasks signed off';
  document.getElementById('nextUp').innerHTML=next.length?next.map(function(x){return '<li><b>'+x[2].n+':</b> '+x[1]+'</li>'}).join(''):'<li>Demo complete. On to Alpha.</li>';
@@ -370,6 +375,7 @@ function showDocs(rest){setNav(true);
  window.scrollTo(0,0)}
 
 document.addEventListener('click',function(e){
+ var tk=e.target.closest('.tk[data-k]');if(tk){if(window.OWNER&&window.SW_toggle)window.SW_toggle(tk.getAttribute('data-k'));return}
  var bb=e.target.closest('[data-br]');if(bb){var rr=document.getElementById('br-'+bb.getAttribute('data-br'));var op=rr.hidden;rr.hidden=!op;bb.setAttribute('aria-expanded',op?'true':'false');bb.textContent=op?'Super classes ▴':'Super classes ▾';return}
  var g=e.target.closest('[data-go]');if(g){location.hash=g.getAttribute('data-go')=='demo'?S.stage:g.getAttribute('data-go');return}
  var dc=e.target.closest('[data-doc]');if(dc){location.hash='doc-'+dc.getAttribute('data-doc');return}
@@ -378,9 +384,30 @@ document.addEventListener('click',function(e){
  var u=e.target.closest('.sh');if(u){var k=u.getAttribute('data-u');var was=S.sub[k];S.sub={};if(!was)S.sub[k]=1;route();return}
  var h=e.target.closest('.mh');if(h){var m=h.getAttribute('data-m');var w=S.open[m];S.open={};if(!w)S.open[m]=1;route()}});
 window.addEventListener('hashchange',route);
+document.addEventListener('keydown',function(e){var tk=e.target.closest&&e.target.closest('.tk[data-k]');if(tk&&window.OWNER&&(e.key==='Enter'||e.key===' ')){e.preventDefault();window.SW_toggle(tk.getAttribute('data-k'))}});
+window.route=route;
 document.getElementById('sbox').addEventListener('submit',function(e){e.preventDefault();var f=e.target,b=f.querySelector('.sbtn'),m=document.getElementById('sbm');if(!f.elements['entry.1894373693'].value.trim()){m.textContent='Write your suggestion first.';return}b.disabled=true;m.textContent='Sending…';fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){f.reset();m.textContent='Thank you! Your suggestion was sent.'}).catch(function(){m.innerHTML='Could not send it. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeGDMfqhp2WkgBPs_MJfJqDy2B3cv59ROXwneczaApAuFHVYQ/viewform" target="_blank" rel="noopener">Open the form instead</a>.'}).then(function(){b.disabled=false})});
 document.getElementById('budget').innerHTML=BUD.map(function(b){var tg=b[0]?'td':'th';return '<tr><'+tg+'>'+b[0]+'</'+tg+'><'+tg+'>'+b[1]+'</'+tg+'><'+tg+'>'+b[2]+'</'+tg+'></tr>'}).join('');
 route();
+</script>
+<script type="module">
+/* LIVE PROGRESS (Firebase). Everyone reads roadmap progress from the database; only the developer's
+   Google account can change it (enforced by the database's security rules, not by this page). */
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,onSnapshot,deleteField,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+const app=initializeApp({apiKey:"AIzaSyAAemLIBAVLb8P2NriGLsJBiq8Q_z4F0Fk",authDomain:"sovereigns-wyll.firebaseapp.com",projectId:"sovereigns-wyll",storageBucket:"sovereigns-wyll.firebasestorage.app",messagingSenderId:"273663882323",appId:"1:273663882323:web:c7037e8373fe59af16c2a6"});
+const db=getFirestore(app),auth=getAuth(app),ref=doc(db,'progress','demo');
+const btn=document.getElementById('devBtn'),msg=document.getElementById('devMsg');
+onSnapshot(ref,function(s){if(s.exists()){window.DONE=Object.assign({},s.data().done||{});window.route()}},function(){});
+window.SW_toggle=function(k){var on=!window.DONE[k];if(on)window.DONE[k]=1;else delete window.DONE[k];window.route();
+ var p={done:{},updated:serverTimestamp()};p.done[k]=on?1:deleteField();
+ setDoc(ref,p,{merge:true}).catch(function(){msg.textContent='Could not save that tick. Try again.'})};
+onAuthStateChanged(auth,function(u){
+ if(!u){window.OWNER=false;document.body.classList.remove('owner');btn.textContent='Developer sign in';msg.textContent='';window.route();return}
+ getDoc(doc(db,'owner','check')).then(function(){window.OWNER=true;document.body.classList.add('owner');btn.textContent='Sign out';msg.textContent='Signed in as the developer: click a task to tick it.';window.route()})
+ .catch(function(){window.OWNER=false;btn.textContent='Sign out';msg.textContent='This account can only view.';window.route()})});
+btn.addEventListener('click',function(){if(auth.currentUser)signOut(auth);else signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){if(e&&e.code!=='auth/popup-closed-by-user')msg.textContent='Sign-in failed. Try again.'})});
 </script>
 </body>
 </html>
