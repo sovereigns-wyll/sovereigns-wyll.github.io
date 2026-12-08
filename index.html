@@ -123,8 +123,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tk.d .ck{background:var(--gold);border-color:var(--gold);color:var(--bg)}.tk.d .ck::after{content:'\2713'}
 .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:0 0 30px;font-size:13px;color:var(--muted)}
 .foot button{font-size:13px;color:var(--muted);text-decoration:underline;padding:4px}
-.foot button:hover{color:var(--gold2)}.foot[hidden],.foot a[hidden]{display:none}
-.foot a{font-size:13px;font-weight:800;color:var(--bg);background:var(--gold);border-radius:999px;padding:4px 12px;text-decoration:none}.foot a:hover{background:var(--gold2)}
+.foot button:hover{color:var(--gold2)}.foot[hidden]{display:none}
+.sbacts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+body.owner .sbacts{justify-content:space-between;flex-wrap:nowrap;gap:8px}
+body.owner .sbacts>*{flex:1 1 0;text-align:center;font-size:14px;padding:8px 6px;white-space:nowrap}
+.sbread{font-weight:800;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:7px 16px;text-decoration:none;white-space:nowrap}
+.sbread:hover{background:rgba(216,178,90,.15)}.sbread[hidden]{display:none}
+.sbm{text-align:center}body.owner .sbm{text-align:left}
 body.owner .tk{cursor:pointer}body.owner .tk:hover .ck{border-color:var(--gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tk.d span{color:var(--muted);text-decoration:line-through}
@@ -156,7 +161,7 @@ body.owner .tk{cursor:pointer}body.owner .tk:hover .ck{border-color:var(--gold)}
 <section class="grid3 wrap">
   <div class="frame"><h2>Content budget</h2><table id="budget"></table></div>
   <div class="frame"><h2>If time runs short before the Demo</h2><p style="margin:0 0 8px;color:var(--muted);font-size:14px">Shrink scope, never drop a pillar. Cut in this order:</p><ol><li>Random event types: 3 → 1</li><li>Side quests: 2 → 1</li><li>Main missions: 2 → 1</li><li>Rat variants: 3 → 1</li><li>Demo Classes: 4 → 3</li><li>Music: 3 tracks → 2</li></ol></div>
-  <div class="frame"><h2>Suggestion box</h2><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Got an idea, some feedback or a bug? Send it here. Only the developer reads it.</p><form class="dec" id="sbox" action="https://docs.google.com/forms/d/e/1FAIpQLSeGDMfqhp2WkgBPs_MJfJqDy2B3cv59ROXwneczaApAuFHVYQ/formResponse" method="post"><label for="sb1">Topic<select id="sb1" name="entry.451249577"><option>Gameplay &amp; combat</option><option>Classes &amp; stats</option><option>Story &amp; world</option><option>Art &amp; sound</option><option>Bug</option><option>Other</option></select></label><label for="sb2">Your suggestion<textarea id="sb2" name="entry.1894373693" rows="4" maxlength="2000" required></textarea></label><label for="sb3">Your name (optional)<input id="sb3" name="entry.1563853354" maxlength="60" autocomplete="nickname"></label><button type="submit" class="sbtn">Send suggestion</button><p class="sbm" id="sbm" role="status"></p></form></div>
+  <div class="frame"><h2>Suggestion box</h2><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Got an idea, some feedback or a bug? Send it here. Only the developer reads it.</p><form class="dec" id="sbox" action="https://docs.google.com/forms/d/e/1FAIpQLSeGDMfqhp2WkgBPs_MJfJqDy2B3cv59ROXwneczaApAuFHVYQ/formResponse" method="post"><label for="sb1">Topic<select id="sb1" name="entry.451249577"><option>Gameplay &amp; combat</option><option>Classes &amp; stats</option><option>Story &amp; world</option><option>Art &amp; sound</option><option>Bug</option><option>Other</option></select></label><label for="sb2">Your suggestion<textarea id="sb2" name="entry.1894373693" rows="4" maxlength="2000" required></textarea></label><label for="sb3">Your name (optional)<input id="sb3" name="entry.1563853354" maxlength="60" autocomplete="nickname"></label><div class="sbacts"><button type="submit" class="sbtn">Send suggestion</button><a id="devSug" class="sbread" href="https://docs.google.com/forms/d/1II8rjvdhYRiqEXg86V0u_eX6T_5YGcQtWYL6TdkRJEM/edit#responses" target="_blank" rel="noopener" hidden>Read suggestions</a></div><p class="sbm" id="sbm" role="status"></p></form></div>
 </section>
 <p class="rhythm wrap">Every task: <b>proposal</b> → <b>your review</b> → <b>build</b> → <b>your test</b> → <b>sign-off</b></p>
 </div>
@@ -219,7 +224,7 @@ body.owner .tk{cursor:pointer}body.owner .tk:hover .ck{border-color:var(--gold)}
   <article class="frame doc" id="doc" aria-live="polite"></article>
 </div>
 </div>
-<footer class="foot wrap" id="devFoot" hidden><button type="button" id="devBtn">Developer sign in</button><a id="devSug" href="https://docs.google.com/forms/d/1II8rjvdhYRiqEXg86V0u_eX6T_5YGcQtWYL6TdkRJEM/edit#responses" target="_blank" rel="noopener" hidden>Read suggestions ↗</a><span id="devMsg" role="status"></span></footer>
+<footer class="foot wrap" id="devFoot" hidden><button type="button" id="devBtn">Developer sign in</button><span id="devMsg" role="status"></span></footer>
 
 <script>
 var IC={music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',doc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',sw:'<path d="M14 4l6 6-9 9-6-6zM4 20l4-4M3 21l2-2M15 9l-4 4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',book:'<path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/>',star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',wing:'<path d="M3 17c4 0 7-3 9-8 2 5 5 8 9 8M5 20c3 0 5-2 7-5 2 3 4 5 7 5M12 4v5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',scroll:'<path d="M6 3h11a2 2 0 012 2v14a2 2 0 01-2 2H6M6 3a2 2 0 00-2 2v2h4V5a2 2 0 00-2-2zM6 21a2 2 0 002-2v-2h10M10 9h6M10 13h6"/>',crown:'<path d="M3 18h18M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z"/>',chev:'<path d="M9 6l6 6-6 6"/>',open:'<path d="M4 5h7M4 5v14h14v-7M14 4h6v6M20 4l-9 9"/>'};
