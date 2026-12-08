@@ -118,8 +118,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .dlink:hover{background:#fff1c8}
 .sb{display:none;padding:0 14px 10px}
 .sub.open .sb{display:block}
-.tk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line);cursor:pointer}
-.tk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
+.tk{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.tk .ck{width:20px;height:20px;margin:2px 0 0;flex:none;border:2px solid var(--line);border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:900;line-height:1}
+.tk.d .ck{background:var(--gold);border-color:var(--gold);color:var(--bg)}.tk.d .ck::after{content:'\2713'}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tk.d span{color:var(--muted);text-decoration:line-through}
 @media (max-width:720px){.mb{padding-left:0}.panel .frame{padding:18px 16px}}
 </style>
@@ -328,12 +330,16 @@ C('R1','TBA (To be added)','scroll','Beta',"Not planned yet. The categories for 
 var DEC=[['Demo date and hours per week','e.g. June 2027, 15 h/week'],['Classes playable in the Demo','Knight, Guardian, Archer, Herald'],['How much of the Corinthia map is in the Demo','Sacred Mill + city; the rest in Alpha'],['Weapons below their requirement','Equippable with penalties'],['Tribe names','Real tribe names (as in the design doc)'],["Eldoria's elves, dryads and fairy spring",'Reframe as forest spirits'],['Main story frame','Restore the twelve gates (Rev 21:12)'],['Death penalty','Return to Sanctuary, lose part of unspent gold'],['Currency name','e.g. Talents (biblical coin)']];
 var BUD=[['','Demo','Full game'],['Tribes','12','12'],['Classes','4','7'],['Super classes','0','21'],['Transcendent forms','0','4'],['Regions','Sacred Mill + city','4 + city, castle'],['NPCs with memory','~6','~15'],['Allies','1','3'],['Enemy families','1 (rats)','8–10 + bosses'],['Items','~15','~40'],['Main missions','2','8'],['Side quests','2','6'],['Event types','3','8'],['Music tracks','3','8+']];
 
+/* PROGRESS: the developer marks a task done by adding its key here, e.g. DONE={D0a0:1,D0a1:1}.
+   Keys are the subcategory code plus the task number from 0 (D0a0 = first task of D0a). Visitors cannot change this. */
+var DONE={};
+
 var KEY='sw-hub-v1',S={stage:'demo',open:{D1:1},sub:{D1b:1},done:{},dec:{}};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)S=Object.assign(S,saved)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function tasks(list){var a=[];list.forEach(function(u){u.t.forEach(function(t,i){a.push([u.k+i,t,u])})});return a}
 function subsOf(ms){var a=[];ms.forEach(function(m){a=a.concat(m.subs)});return a}
-function pct(list){var a=tasks(list),d=a.filter(function(x){return S.done[x[0]]}).length;return a.length?Math.round(100*d/a.length):0}
+function pct(list){var a=tasks(list),d=a.filter(function(x){return DONE[x[0]]}).length;return a.length?Math.round(100*d/a.length):0}
 function docById(id){return DOCS.filter(function(d){return d.id==id})[0]}
 function secOf(d,id){return d.sections.filter(function(s){return s.id==id})[0]}
 function linkBtns(l){return l.length?'<div class="links">'+l.map(function(x){var d=docById(x[0]),s=d&&secOf(d,x[1]);return s?'<a class="dlink" href="#doc-'+d.id+'-'+s.id+'">'+svg('open')+'Design: '+s.t+'</a>':''}).join('')+'</div>':''}
@@ -348,8 +354,8 @@ function showRoad(s){setNav(false);S.stage=s.id;
  var p=document.getElementById('panel');p.style.setProperty('--sc',s.c);
  p.innerHTML='<div class="phead"><h2>'+s.n+'</h2><p>'+s.h+'</p></div>'+s.ms.map(function(m){var pc=pct(m.subs),o=S.open[m.k],n=tasks(m.subs).length;
   return '<div class="ms'+(o?' open':'')+'"><button type="button" class="mh" data-m="'+m.k+'" aria-expanded="'+!!o+'"><span class="mi">'+svg(m.i)+'</span><span class="mt"><b>'+m.k+' · '+m.n+'</b><small>'+m.subs.length+' subcategories · '+n+' tasks · '+pc+'% done</small><div class="bar"><i style="width:'+pc+'%"></i></div></span><span class="chev">'+svg('chev')+'</span></button><div class="mb">'+(m.d?'<p class="cdesc">'+m.d+'</p>':'')+(m.needs?'<span class="needs">Waits on: '+m.needs+'</span>':'')+
-  m.subs.map(function(u){var so=S.sub[u.k],up=pct([u]);return '<div class="sub'+(so?' open':'')+'"><button type="button" class="sh" data-u="'+u.k+'" aria-expanded="'+!!so+'"><b>'+u.n+'</b><span class="cnt">'+u.t.length+' tasks · '+up+'%</span><span class="chev">'+svg('chev')+'</span>'+(u.d?'<span class="sd">'+u.d+'</span>':'')+'<div class="bar"><i style="width:'+up+'%"></i></div></button>'+linkBtns(u.l)+'<div class="sb">'+u.t.map(function(t,i){var k=u.k+i,d=S.done[k];return '<label class="tk'+(d?' d':'')+'"><input type="checkbox" id="t-'+k+'" data-k="'+k+'"'+(d?' checked':'')+'><span>'+t+'</span></label>'}).join('')+'</div></div>'}).join('')+'</div></div>'}).join('');
- var all=tasks(subsOf(ST[0].ms)),d=all.filter(function(x){return S.done[x[0]]}).length,dp=all.length?Math.round(100*d/all.length):0,next=all.filter(function(x){return !S.done[x[0]]}).slice(0,3);
+  m.subs.map(function(u){var so=S.sub[u.k],up=pct([u]);return '<div class="sub'+(so?' open':'')+'"><button type="button" class="sh" data-u="'+u.k+'" aria-expanded="'+!!so+'"><b>'+u.n+'</b><span class="cnt">'+u.t.length+' tasks · '+up+'%</span><span class="chev">'+svg('chev')+'</span>'+(u.d?'<span class="sd">'+u.d+'</span>':'')+'<div class="bar"><i style="width:'+up+'%"></i></div></button>'+linkBtns(u.l)+'<div class="sb">'+u.t.map(function(t,i){var k=u.k+i,d=DONE[k];return '<div class="tk'+(d?' d':'')+'"><i class="ck" aria-hidden="true"></i><span>'+t+'<span class="sr">'+(d?' (done)':' (to do)')+'</span></span></div>'}).join('')+'</div></div>'}).join('')+'</div></div>'}).join('');
+ var all=tasks(subsOf(ST[0].ms)),d=all.filter(function(x){return DONE[x[0]]}).length,dp=all.length?Math.round(100*d/all.length):0,next=all.filter(function(x){return !DONE[x[0]]}).slice(0,3);
  document.getElementById('demoPct').textContent=dp+'%';document.getElementById('demoBar').style.width=dp+'%';document.getElementById('demoCount').textContent=d+' of '+all.length+' demo tasks signed off';
  document.getElementById('nextUp').innerHTML=next.length?next.map(function(x){return '<li><b>'+x[2].n+':</b> '+x[1]+'</li>'}).join(''):'<li>Demo complete. On to Alpha.</li>';
  save()}
@@ -371,7 +377,6 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('.stage');if(t){var id=t.getAttribute('data-s');if(location.hash!=='#'+id)location.hash=id;else route();return}
  var u=e.target.closest('.sh');if(u){var k=u.getAttribute('data-u');var was=S.sub[k];S.sub={};if(!was)S.sub[k]=1;route();return}
  var h=e.target.closest('.mh');if(h){var m=h.getAttribute('data-m');var w=S.open[m];S.open={};if(!w)S.open[m]=1;route()}});
-document.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(k){S.done[k]=e.target.checked?1:0;route()}var dk=e.target.getAttribute('data-d');if(dk!==null){S.dec[dk]=e.target.value;save()}});
 window.addEventListener('hashchange',route);
 document.getElementById('sbox').addEventListener('submit',function(e){e.preventDefault();var f=e.target,b=f.querySelector('.sbtn'),m=document.getElementById('sbm');if(!f.elements['entry.1894373693'].value.trim()){m.textContent='Write your suggestion first.';return}b.disabled=true;m.textContent='Sending…';fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){f.reset();m.textContent='Thank you! Your suggestion was sent.'}).catch(function(){m.innerHTML='Could not send it. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeGDMfqhp2WkgBPs_MJfJqDy2B3cv59ROXwneczaApAuFHVYQ/viewform" target="_blank" rel="noopener">Open the form instead</a>.'}).then(function(){b.disabled=false})});
 document.getElementById('budget').innerHTML=BUD.map(function(b){var tg=b[0]?'td':'th';return '<tr><'+tg+'>'+b[0]+'</'+tg+'><'+tg+'>'+b[1]+'</'+tg+'><'+tg+'>'+b[2]+'</'+tg+'></tr>'}).join('');
