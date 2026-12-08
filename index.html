@@ -131,8 +131,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .grid3 h2{font-size:18px;color:var(--gold2);margin-bottom:12px}
 .dec{display:grid;gap:10px}
 .dec label{display:grid;gap:4px;font-size:15px}
-.dec input{font:inherit;font-size:15px;background:var(--bg2);color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.dec input,.dec select,.dec textarea{font:inherit;font-size:15px;background:var(--bg2);color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 .dec input::placeholder{color:#7f879f;font-style:italic}
+.dec textarea{resize:vertical;min-height:96px}
+.sbtn{justify-self:start;font-weight:800;color:var(--bg);background:var(--gold);border-radius:999px;padding:8px 20px}
+.sbtn:hover{background:var(--gold2)}.sbtn:disabled{opacity:.6;cursor:default}
+.sbm{margin:0;font-size:14px;color:var(--gold2);min-height:1.2em}
 .grid3 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 .grid3 td,.grid3 th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 .grid3 th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
@@ -143,9 +147,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 @media (max-width:900px){.grid3{grid-template-columns:1fr}}
 </style>
 <section class="grid3 wrap">
-  <div class="frame"><h2>Open decisions</h2><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Grey text is my suggestion. Type your answer to lock it in (saved in this browser).</p><div class="dec" id="decs"></div></div>
   <div class="frame"><h2>Content budget</h2><table id="budget"></table></div>
   <div class="frame"><h2>If time runs short before the Demo</h2><p style="margin:0 0 8px;color:var(--muted);font-size:14px">Shrink scope, never drop a pillar. Cut in this order:</p><ol><li>Random event types: 3 → 1</li><li>Side quests: 2 → 1</li><li>Main missions: 2 → 1</li><li>Rat variants: 3 → 1</li><li>Demo Classes: 4 → 3</li><li>Music: 3 tracks → 2</li></ol></div>
+  <div class="frame"><h2>Suggestion box</h2><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Got an idea, some feedback or a bug? Send it here. Only the developer reads it.</p><form class="dec" id="sbox" action="https://docs.google.com/forms/d/e/1FAIpQLSeGDMfqhp2WkgBPs_MJfJqDy2B3cv59ROXwneczaApAuFHVYQ/formResponse" method="post"><label for="sb1">Topic<select id="sb1" name="entry.451249577"><option>Gameplay &amp; combat</option><option>Classes &amp; stats</option><option>Story &amp; world</option><option>Art &amp; sound</option><option>Bug</option><option>Other</option></select></label><label for="sb2">Your suggestion<textarea id="sb2" name="entry.1894373693" rows="4" maxlength="2000" required></textarea></label><label for="sb3">Your name (optional)<input id="sb3" name="entry.1563853354" maxlength="60" autocomplete="nickname"></label><button type="submit" class="sbtn">Send suggestion</button><p class="sbm" id="sbm" role="status"></p></form></div>
 </section>
 <p class="rhythm wrap">Every task: <b>proposal</b> → <b>your review</b> → <b>build</b> → <b>your test</b> → <b>sign-off</b></p>
 </div>
@@ -369,7 +373,7 @@ document.addEventListener('click',function(e){
  var h=e.target.closest('.mh');if(h){var m=h.getAttribute('data-m');var w=S.open[m];S.open={};if(!w)S.open[m]=1;route()}});
 document.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(k){S.done[k]=e.target.checked?1:0;route()}var dk=e.target.getAttribute('data-d');if(dk!==null){S.dec[dk]=e.target.value;save()}});
 window.addEventListener('hashchange',route);
-document.getElementById('decs').innerHTML=DEC.map(function(d,i){return '<label for="d'+i+'">'+(i+1)+'. '+d[0]+'<input id="d'+i+'" data-d="'+i+'" placeholder="'+d[1]+'" value="'+(S.dec[i]||'').replace(/"/g,'&quot;')+'"></label>'}).join('');
+document.getElementById('sbox').addEventListener('submit',function(e){e.preventDefault();var f=e.target,b=f.querySelector('.sbtn'),m=document.getElementById('sbm');if(!f.elements['entry.1894373693'].value.trim()){m.textContent='Write your suggestion first.';return}b.disabled=true;m.textContent='Sending…';fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){f.reset();m.textContent='Thank you! Your suggestion was sent.'}).catch(function(){m.innerHTML='Could not send it. <a href="https://docs.google.com/forms/d/e/1FAIpQLSeGDMfqhp2WkgBPs_MJfJqDy2B3cv59ROXwneczaApAuFHVYQ/viewform" target="_blank" rel="noopener">Open the form instead</a>.'}).then(function(){b.disabled=false})});
 document.getElementById('budget').innerHTML=BUD.map(function(b){var tg=b[0]?'td':'th';return '<tr><'+tg+'>'+b[0]+'</'+tg+'><'+tg+'>'+b[1]+'</'+tg+'><'+tg+'>'+b[2]+'</'+tg+'></tr>'}).join('');
 route();
 </script>
