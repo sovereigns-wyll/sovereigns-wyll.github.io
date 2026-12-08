@@ -57,7 +57,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <section class="hero wrap">
   <div class="eyebrow">The Codex · Development roadmap</div>
   <h1>SOVEREIGN'S WYLL</h1>
-  <p>Every stage has everything: systems, art, animation, VFX, audio, world and story. The course gets the <strong>Demo</strong>; Alpha, Beta and Release add features, content, narrative and polish. Click a stage, open a category, open a subcategory. Gold buttons open the matching design page.</p>
+  <p>Every stage has everything: systems, art, animation, VFX, audio, world and story. The <strong>Demo</strong> is the complete game at a small scope; Alpha, Beta and Release add features, content, narrative and polish. Click a stage, open a category, open a subcategory. Gold buttons open the matching design page.</p>
   <div class="focus">
     <section class="frame" aria-labelledby="f1"><h3 id="f1">Next up</h3><ul id="nextUp"><li>Loading…</li></ul></section>
     <section class="frame" aria-labelledby="f2"><h3 id="f2">Demo progress</h3><div class="big" id="demoPct">0%</div><div class="bar" style="margin-top:10px"><i id="demoBar"></i></div><p style="margin:8px 0 0;color:var(--muted)" id="demoCount"></p></section>
@@ -269,7 +269,7 @@ function C(k,n,i,needs,d,subs,l){return {k:k,n:n,i:i,needs:needs,d:d,subs:subs,l
 function U(k,n,d,t,l){return {k:k,n:n,d:d,t:t,l:l||[]}}
 var S1='systems';
 var ST=[
-{id:'demo',n:'DEMO',when:'Course assessment · date to set',sub:'Complete game, small scope',c:'var(--demo)',i:'wing',h:'A complete, playable slice of the game with every part in: foundation, mechanics, visuals, sound and story, at the scale of the Sanctuary plus the Sacred Mill and Corinthia. Categories are in build order.',ms:[
+{id:'demo',n:'DEMO',when:'First playable · date TBA',sub:'Complete game, small scope',c:'var(--demo)',i:'wing',h:'A complete, playable slice of the game with every part in: foundation, mechanics, visuals, sound and story, at the scale of the Sanctuary plus the Sacred Mill and Corinthia. Categories are in build order.',ms:[
 C('D0','Planning & Docs','doc','',"The written plan every later step follows. Decisions are frozen here so nothing has to be rebuilt.",[
  U('D0a','Game Design Document',"What the game is and how each system behaves. The reference we check while building.",['Character & World Systems v1 (stats, tribes, Classes, hierarchy, combat, world)','Economy, items and menu rules','Review and sign off'],[[S1,'summary']]),
  U('D0b','Technical Architecture',"How the Unity project is organised so code stays modular: folders, naming, data flow, scene flow.",['Folder and naming conventions','Data model diagram (definitions vs save data)','Scene flow: Title → Sanctuary → Descent → Sacred Mill']),
@@ -309,12 +309,12 @@ C('D5','Story & Quests','book','D2 + D4',"The written content: what happens, who
  U('D5b','Main Missions',"The first steps of the main story.",['Main mission 1','Main mission 2']),
  U('D5c','Side Quests & Events',"Optional content that makes the region feel alive.",['2 side quests','3 random event types']),
  U('D5d','Ally Arc',"The first being you purify and recruit.",['Ally introduction','Purification quest','Ally dialogue'],[[S1,'good-evil']])]),
-C('D6','Polishing & Demo Build','star','Everything above',"Making it feel good and stable, then shipping the Demo for the assessment.",[
+C('D6','Polishing & Demo Build','star','Everything above',"Making it feel good and stable, then shipping the Demo.",[
  U('D6a','Balancing',"Tuning numbers until fights and prices feel fair.",['Balance pass on demo content'],[[S1,'stats']]),
- U('D6b','Playtesting & Fixes',"Other people play it; we fix what breaks or confuses.",['Playtest with the tutor','Bug fixing']),
+ U('D6b','Playtesting & Fixes',"Other people play it; we fix what breaks or confuses.",['Playtest with outside players','Bug fixing']),
  U('D6c','Game Feel',"Small touches that make actions satisfying.",['Timing, screen shake, feedback']),
- U('D6d','Build & Presentation',"The finished Demo and how it is shown.",['Demo build','Presentation + documentation'])])]},
-{id:'alpha',n:'ALPHA',when:'After the course',sub:'More features, more world',c:'var(--alpha)',i:'gear',h:'Everything in the Demo, made better and bigger, in the same order: new mechanics first, then visuals, sound and story to match.',ms:[
+ U('D6d','Build & Presentation',"The finished Demo and how it is shown.",['Demo build','Demo showcase + documentation'])])]},
+{id:'alpha',n:'ALPHA',when:'After the Demo',sub:'More features, more world',c:'var(--alpha)',i:'gear',h:'Everything in the Demo, made better and bigger, in the same order: new mechanics first, then visuals, sound and story to match.',ms:[
 C('A1','TBA (To be added)','scroll','Demo delivered',"Not planned yet. The categories for this stage will be added once we plan it.",[U('A1a','To be planned',"What this stage adds is still open.",['Plan the Alpha'])])]},
 {id:'beta',n:'BETA',when:'Early Access',sub:'Content complete',c:'var(--beta)',i:'scroll',h:'The full world and the full story. Players get in early and their feedback drives the last changes.',ms:[
 C('B1','TBA (To be added)','scroll','Alpha',"Not planned yet. The categories for this stage will be added once we plan it.",[U('B1a','To be planned',"What this stage adds is still open.",['Plan the Beta'])])]},
