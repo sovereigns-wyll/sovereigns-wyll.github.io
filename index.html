@@ -66,16 +66,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <style>
 .rail{position:relative;margin:30px auto 10px;padding:0 20px 10px}
-.rail::before{content:"";position:absolute;left:0;right:0;top:46px;height:4px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
+.rail::before{content:"";position:absolute;left:0;right:0;top:20px;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent)}
 .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
 .stage{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0;border-radius:8px}
-.badge{width:100%;max-width:230px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;background:#1f1a12;color:var(--gold2);border:2px solid var(--gold);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);position:relative;z-index:1;transition:transform .15s}
+.badge{width:100%;max-width:230px;padding:10px 14px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;background:var(--gold);color:var(--gold2);border:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);position:relative;z-index:1;isolation:isolate;transition:transform .15s}
+.badge::before{content:"";position:absolute;inset:2px;z-index:-1;background:#1f1a12;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}
 .stage .ico{width:60px;height:60px;color:var(--gold2);margin-top:6px}
 .stage .ico svg{width:100%;height:100%}
 .stage .when{font-size:14px;color:var(--muted)}
 .stage .sub{font-weight:800;font-size:15px}
 .stage .bar{width:80%}
-.stage.on .badge{background:var(--sc);color:#1a1405;transform:scale(1.06)}
+.stage.on .badge{color:#1a1405;transform:scale(1.06)}.stage.on .badge::before{background:var(--sc)}
 .stage.on .ico{color:var(--sc)}
 .stage:hover .badge{transform:scale(1.04)}
 @media (max-width:720px){.stages{grid-template-columns:repeat(2,1fr)}.rail::before{display:none}}
